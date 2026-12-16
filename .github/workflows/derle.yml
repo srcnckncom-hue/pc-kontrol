@@ -18,7 +18,7 @@ jobs:
       - name: Bilgisayar programı
         working-directory: pc
         run: |
-          go test protokol.go sunucu.go sunucu_test.go
+          go test .
           GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui" -o ../cikti/UzaktanKumanda.exe .
       - name: Android uygulaması
         env:

@@ -41,7 +41,11 @@ func ayarYaz(a ayar) {
 	}
 }
 
-func bilgi(a ayar) {
+func bilgi(a ayar, w *web) {
+	if w != nil { // kod ve QR, bu bilgisayarın tarayıcısında açılır
+		adresAc(w.kurAdres())
+		return
+	}
 	ad, _ := os.Hostname()
 	mesaj(fmt.Sprintf("Telefondaki uygulamaya bu bilgileri gir:\n\nEşleştirme kodu:  %s-%s\n\nBilgisayar:  %s\nIP adresi:  %s\n\n"+
 		"Telefon ve bilgisayar aynı Wi-Fi ağında olmalı. Program saatin yanındaki simgede çalışmaya devam eder.",
@@ -76,10 +80,16 @@ func main() {
 		bagli.Store(int32(n))
 		t.guncelle()
 	})
+	w := yeniWeb(s, a.Kod)
+	wl, err := net.Listen("tcp4", fmt.Sprintf(":%d", webKapi))
+	if err != nil {
+		w = nil
+		mesaj("Web sayfası açılamadı, yalnızca Android uygulaması kullanılabilir.\n\n"+err.Error(), mbUyari)
+	}
 	t.menu = func() []menuOge {
 		oto := otoDeger() != "" && strings.EqualFold(kayitOku(), otoDeger())
 		return []menuOge{
-			{ad: "Kodu ve IP adresini göster", is: func() { go bilgi(a) }},
+			{ad: "Telefonu bağla (QR ve kod)", is: func() { go bilgi(a, w) }},
 			{ad: "Windows açılınca başlat", isaret: oto, is: func() {
 				v := otoDeger()
 				if oto {
@@ -94,7 +104,10 @@ func main() {
 					a.Kod = yeniKod()
 					ayarYaz(a)
 					s.kodDegistir(a.Kod)
-					go bilgi(a)
+					if w != nil {
+						w.kodAyarla(a.Kod)
+					}
+					go bilgi(a, w)
 				}
 			}},
 			{},
@@ -103,11 +116,14 @@ func main() {
 	}
 	if err := t.calistir(func() {
 		go s.dinle(l)
+		if w != nil {
+			go w.sun(wl)
+		}
 		if p, err := net.ListenPacket("udp4", fmt.Sprintf(":%d", kesifKapi)); err == nil {
 			go s.kesif(p)
 		}
 		if yeni {
-			go bilgi(a)
+			go bilgi(a, w)
 		}
 	}); err != nil {
 		mesaj("Başlatılamadı: "+err.Error(), mbUyari)

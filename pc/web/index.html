@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kumanda">
+<meta name="theme-color" content="#121417">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="/simge.png">
+<link rel="icon" href="/simge.png">
+<link rel="manifest" href="/manifest.json">
+<title>Uzaktan Kumanda</title>
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<button id="ust" aria-label="Bağlantı ayarları"><i id="nokta"></i><span><b id="baslik"></b><small id="alt"></small></span><svg viewBox="0 0 24 24"><path d="M3,6H13V8H3ZM17,6H21V8H17ZM14,4H16V10H14ZM3,16H7V18H3ZM11,16H21V18H11ZM8,14H10V20H8Z"/></svg></button>
+<main>
+  <section id="s0">
+    <form id="ara"><input type="text" inputmode="url" enterkeyhint="go" placeholder="Adres yaz veya Google'da ara" aria-label="Adres veya arama" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></form>
+    <div id="siteler"></div>
+    <h2>Tarayıcı</h2>
+    <div class="satir"><button data-k="ctrl+shift+tab">Önceki sekme</button><button data-k="ctrl+tab">Sonraki sekme</button><button data-k="ctrl+w">Sekmeyi kapat</button></div>
+    <div class="satir"><button data-k="alt+left">Sayfada geri</button><button data-k="f">Tam ekran video</button><button data-k="alt+tab">Pencere değiştir</button></div>
+  </section>
+  <section id="s1" hidden>
+    <div id="yuzey"><p>Tek dokunuş: sol tık<br>İki parmakla dokunuş: sağ tık<br>İki parmakla sürükle: kaydır<br>Çift dokun ve sürükle: taşı veya seç</p></div>
+    <div class="satir buyuk"><button data-b="sol">Sol</button><button data-b="sag">Sağ</button></div>
+  </section>
+  <section id="s2" hidden>
+    <textarea id="metin" rows="4" placeholder="Bilgisayara yazılacak metin" aria-label="Bilgisayara yazılacak metin"></textarea>
+    <div class="satir"><button id="yaz">Yaz</button><button id="yazEnter" class="vurgu">Yaz ve Enter</button></div>
+    <h2>Tuşlar</h2>
+    <div class="satir"><button data-k="esc">Esc</button><button data-k="tab">Tab</button><button data-r="back">Sil</button><button data-k="enter">Enter</button></div>
+    <div class="satir"><button data-r="left" aria-label="Sol ok">←</button><button data-r="up" aria-label="Yukarı ok">↑</button><button data-r="down" aria-label="Aşağı ok">↓</button><button data-r="right" aria-label="Sağ ok">→</button></div>
+    <div class="satir"><button data-k="space">Boşluk</button><button data-r="pgup">Sayfa ↑</button><button data-r="pgdn">Sayfa ↓</button><button data-r="del">Delete</button></div>
+    <h2>Düzenleme</h2>
+    <div class="satir"><button data-k="ctrl+a">Tümünü seç</button><button data-k="ctrl+c">Kopyala</button><button data-k="ctrl+v">Yapıştır</button><button data-k="ctrl+z">Geri al</button></div>
+  </section>
+  <section id="s3" hidden>
+    <h2>Pencereler</h2>
+    <div class="satir"><button data-k="win+d">Masaüstü</button><button data-k="alt+tab">Pencere değiştir</button></div>
+    <div class="satir"><button data-k="win">Başlat menüsü</button><button data-k="alt+f4">Pencereyi kapat</button></div>
+    <h2>Müzik ve liste</h2>
+    <div class="satir"><button data-k="prev">Önceki parça</button><button data-k="next">Sonraki parça</button></div>
+    <h2>Güç</h2>
+    <div class="satir"><button data-pc="kilitle" data-m="Kilitlenen bilgisayar telefondan açılamaz; şifreyi bilgisayarın başında girmen gerekir.">Ekranı kilitle</button><button data-pc="uyku" data-m="Uyuyan bilgisayar telefondan uyandırılamaz.">Uykuya al</button></div>
+    <div class="satir"><button data-pc="kapat" data-m="Bilgisayar 30 saniye sonra kapanır. Kaydedilmemiş işler kaybolabilir. Bu sürede vazgeçebilirsin.">Bilgisayarı kapat</button><button data-pc="iptal">Kapatmadan vazgeç</button></div>
+  </section>
+</main>
+<div id="medya">
+  <button data-r="left" aria-label="Geri sar"><svg viewBox="0 0 24 24"><path d="M12,5V19L3,12ZM21,5V19L12,12Z"/></svg></button>
+  <button data-k="play" class="vurgu" aria-label="Oynat veya durdur"><svg viewBox="0 0 24 24"><path d="M3,5L12,12L3,19ZM14,5H17V19H14ZM19,5H22V19H19Z"/></svg></button>
+  <button data-r="right" aria-label="İleri sar"><svg viewBox="0 0 24 24"><path d="M3,5L12,12L3,19ZM12,5L21,12L12,19Z"/></svg></button>
+  <button data-k="mute" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M3,9H7L12,4V20L7,15H3ZM15.4,8L18.5,11.1L21.6,8L23,9.4L19.9,12.5L23,15.6L21.6,17L18.5,13.9L15.4,17L14,15.6L17.1,12.5L14,9.4Z"/></svg></button>
+  <button data-r="voldown" aria-label="Sesi azalt"><svg viewBox="0 0 24 24"><path d="M3,9H7L12,4V20L7,15H3ZM15,11H22V13H15Z"/></svg></button>
+  <button data-r="volup" aria-label="Sesi artır"><svg viewBox="0 0 24 24"><path d="M3,9H7L12,4V20L7,15H3ZM15,11H17.5V8.5H19.5V11H22V13H19.5V15.5H17.5V13H15Z"/></svg></button>
+</div>
+<nav>
+  <button data-s="0"><svg viewBox="0 0 24 24"><path d="M3,3H11V11H3ZM13,3H21V11H13ZM3,13H11V21H3ZM13,13H21V21H13Z"/></svg>Siteler</button>
+  <button data-s="1"><svg viewBox="0 0 24 24"><path d="M5,2L19,12.5L12.6,13.3L16.2,20.4L13.6,21.7L10,14.6L5,19Z"/></svg>Fare</button>
+  <button data-s="2"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2,5H22V19H2ZM4.5,7.5V9.5H6.5V7.5ZM8.5,7.5V9.5H10.5V7.5ZM12.5,7.5V9.5H14.5V7.5ZM16.5,7.5V9.5H19.5V7.5ZM4.5,11V13H6.5V11ZM8.5,11V13H10.5V11ZM12.5,11V13H14.5V11ZM16.5,11V13H19.5V11ZM7,14.5V16.5H17V14.5Z"/></svg>Klavye</button>
+  <button data-s="3"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2,3H22V17H14V19H17V21H7V19H10V17H2ZM4,5V15H20V5Z"/></svg>Bilgisayar</button>
+</nav>
+<div id="bildirim" role="status"></div>
+
+<dialog id="dAyar"><form method="dialog">
+  <h3>Bilgisayara bağlan</h3>
+  <p id="ekle" hidden>Önce bu sayfayı ana ekrana ekle (paylaş düğmesi, sonra "Ana Ekrana Ekle"). Kodu oradan açınca yaz; iPhone, Safari'ye yazdığın kodu ana ekrana taşımaz.</p>
+  <label>Eşleştirme kodu<input id="kod" type="text" maxlength="14" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false"></label>
+  <small class="ipucu">Kod, bilgisayarda saatin yanındaki kumanda simgesine tıklayınca görünür.</small>
+  <label>Fare hızı<input id="hiz" type="range" min="30" max="280"></label>
+  <p class="hata" id="ayarHata"></p>
+  <div class="satir"><button type="button" data-kapat>Kapat</button><button id="baglan" class="vurgu">Bağlan</button></div>
+</form></dialog>
+<dialog id="dSite"><form method="dialog">
+  <h3 id="siteBaslik"></h3>
+  <label>Adres<input id="siteU" type="text" inputmode="url" placeholder="youtube.com" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></label>
+  <label>Ad<input id="siteAd" type="text" placeholder="YouTube" autocomplete="off"></label>
+  <p class="hata" id="siteHata"></p>
+  <div class="satir"><button type="button" id="siteSil">Sil</button><button type="button" data-kapat>Vazgeç</button><button id="siteKaydet" class="vurgu">Kaydet</button></div>
+</form></dialog>
+<dialog id="dOnay"><form method="dialog">
+  <h3 id="onayBaslik"></h3><p id="onayMetin"></p>
+  <div class="satir"><button type="button" data-kapat>Vazgeç</button><button id="onayTamam" class="vurgu"></button></div>
+</form></dialog>
+<script src="/kripto.js"></script>
+<script src="/kumanda.js"></script>
+</body>
+</html>

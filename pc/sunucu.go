@@ -52,19 +52,24 @@ func (s *sunucu) dinle(l net.Listener) {
 			time.Sleep(200 * time.Millisecond)
 			continue
 		}
-		s.mu.Lock()
-		dolu := len(s.baglanti) >= 8
-		if !dolu {
-			s.baglanti[c] = true
-		}
-		ana := s.ana
-		s.mu.Unlock()
-		if dolu {
-			c.Close()
-			continue
-		}
-		go s.hizmet(c, ana)
+		s.kabul(c)
 	}
+}
+
+// kabul, yeni bir bağlantıyı (uygulama veya web sayfası) hizmete alır.
+func (s *sunucu) kabul(c net.Conn) {
+	s.mu.Lock()
+	dolu := len(s.baglanti) >= 8
+	if !dolu {
+		s.baglanti[c] = true
+	}
+	ana := s.ana
+	s.mu.Unlock()
+	if dolu {
+		c.Close()
+		return
+	}
+	go s.hizmet(c, ana)
 }
 
 func (s *sunucu) say(d int) {
